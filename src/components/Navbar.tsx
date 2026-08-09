@@ -27,14 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onLogout,
 }) => {
   return (
-    <header style={{
-      background: '#14110f',
-      borderBottom: '1px solid rgba(244, 162, 97, 0.15)',
-      position: 'sticky',
-      top: 0,
-      zIndex: 50,
-      padding: '0.75rem 1.5rem',
-    }}>
+    <header className="navbar-header">
       <div style={{
         maxWidth: '1280px',
         margin: '0 auto',
