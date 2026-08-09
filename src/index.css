@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Warm Premium SaaS Color System: Beige, Crimson Red & Terracotta Gold */
+  --bg-canvas: #14110f;
+  --bg-surface: #1c1815;
+  --bg-surface-hover: #241f1b;
+  --bg-surface-elevated: #2d2520;
+  
+  --border-subtle: rgba(244, 162, 97, 0.12);
+  --border-medium: rgba(225, 29, 72, 0.25);
+  --border-accent: rgba(225, 29, 72, 0.45);
+
+  /* Primary Brand Accent: Crimson Red / Warm Ruby */
+  --brand-primary: #e11d48;
+  --brand-primary-dark: #be123c;
+  --brand-gradient: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  --brand-subtle-bg: rgba(225, 29, 72, 0.08);
+
+  /* Secondary Accent: Warm Beige & Gold Amber */
+  --accent-beige: #fef3c7;
+  --accent-gold: #f59e0b;
+  --accent-coral: #f4a261;
+
+  /* Semantic Status Colors */
+  --status-safe: #10b981;
+  --status-safe-bg: rgba(16, 185, 129, 0.12);
+  --status-lost: #f43f5e;
+  --status-lost-bg: rgba(244, 63, 94, 0.12);
+  --status-found: #f59e0b;
+  --status-found-bg: rgba(245, 158, 11, 0.12);
+  --status-info: #e07a5f;
+  --status-info-bg: rgba(224, 122, 95, 0.15);
+
+  /* Text System */
+  --text-primary: #fff8f0;
+  --text-secondary: #a89f91;
+  --text-tertiary: #786f63;
+  --text-inverse: #14110f;
+
+  /* Geometry & Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 20px 40px -12px rgba(0, 0, 0, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 162, 97, 0.2);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}
+
+/* Main Container Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem 1.5rem;
+}
+
+/* SaaS Surface Card Component */
+.saas-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saas-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+/* Modal Window Base */
+.saas-modal {
+  background: #181412;
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-elevated);
+  border-radius: var(--radius-lg);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Button System */
+.btn-primary {
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 12px rgba(225, 29, 72, 0.3);
+}
+
+.btn-primary:hover {
+  background: #f43f5e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(225, 29, 72, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(255, 248, 240, 0.05);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 248, 240, 0.09);
+  border-color: var(--border-medium);
+}
+
+.btn-danger {
+  background: var(--status-lost-bg);
+  color: var(--status-lost);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.15rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+}
+
+.btn-danger:hover {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+.btn-success {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.15rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s ease;
+}
+
+.btn-success:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Badge System */
+.badge-status {
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-status.safe {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-status.lost {
+  background: var(--status-lost-bg);
+  color: var(--status-lost);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.badge-status.recovered {
+  background: var(--status-info-bg);
+  color: var(--status-info);
+  border: 1px solid rgba(224, 122, 95, 0.3);
+}
+
+/* Grid & Responsive Rules */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 1rem 1rem 4rem 1rem;
+  }
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keyframe Animations */
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pop-in {
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
